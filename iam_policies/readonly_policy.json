@@ -1,0 +1,27 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowReadOnly",
+            "Effect": "Allow",
+            "Principal": { "AWS": "arn:aws:iam::123456789012:user/readonly-user" },
+            "Action": [
+                "s3:GetObject",
+                "s3:ListBucket"
+            ],
+            "Resource": ["arn:aws:s3:::*", "arn:aws:s3:::*/*"]
+        },
+        {
+            "Sid": "DenyAllWrites",
+            "Effect": "Deny",
+            "Principal": { "AWS": "arn:aws:iam::123456789012:user/readonly-user" },
+            "Action": [
+                "s3:PutObject",
+                "s3:DeleteObject",
+                "s3:CreateBucket",
+                "s3:DeleteBucket"
+            ],
+            "Resource": ["arn:aws:s3:::*", "arn:aws:s3:::*/*"]
+        }
+    ]
+}
